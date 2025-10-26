@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adivinhe o Nome</title>
+
+    <style>
+        /* CSS Básico */
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        /* Estilo para a mensagem de erro (vermelho) */
+        #mensagemErro {
+            color: red;
+            margin-top: 10px;
+            font-weight: bold;
+            display: none; /* ESCONDE A MENSAGEM AO CARREGAR */
+        }
+        
+        /* Layout para alinhar o input e o botão */
+        #formularioNome {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Vou adivinhar seu nome</h1>
+
+    <form id="formularioNome" onsubmit="return verificarNome(event)">
+
+        <label for="campoNome">Digite aqui seu nome</label>
+
+        <input 
+            type="text" 
+            id="campoNome" 
+            name="nome_usuario"
+        >
+        
+        <button type="submit">Enviar</button>
+
+    </form>
+
+    <p id="mensagemErro">Este nome já foi usado muitas vezes. Por favor, insira outro.</p>
+
+    <script>
+        function verificarNome(event) {
+            // Impedir que a página recarregue
+            event.preventDefault(); 
+            
+            const nomeDigitado = document.getElementById('campoNome').value.trim();
+            const mensagemErro = document.getElementById('mensagemErro');
+            
+            // LÓGICA: Se o campo NÃO ESTIVER vazio, mostre o erro.
+            if (nomeDigitado !== '') {
+                
+                // MOSTRAR A MENSAGEM
+                mensagemErro.style.display = 'block';
+                return false; // Evita que o formulário "vá" para o servidor
+            } 
+            // Se o campo ESTIVER vazio...
+            else {
+                // ESCONDER A MENSAGEM
+                mensagemErro.style.display = 'none';
+                
+                // Opcional: Alerta para preencher o campo
+                alert("Por favor, digite um nome antes de enviar.");
+                
+                return false; // Evita que o formulário "vá" para o servidor
+            }
+        }
+    </script>
+
+</body>
+</html>
